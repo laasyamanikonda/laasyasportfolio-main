@@ -1,0 +1,40 @@
+.main-container {
+    background-color: var(--cream);
+    color: var(--ink);
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.main-container > h1 {
+    display: block;
+    width: fit-content;
+    margin-left: 3rem;
+    margin-bottom: 1rem;
+    padding: 0.3rem 1.25rem;
+    background-color: var(--pink);
+    border: 3px solid var(--ink);
+    border-radius: 1.5rem;
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.project-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-item {
+    flex: 1 1 calc(50% - 2rem);
+    max-width: calc(50% - 2rem);
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+}
+
+h4 {
+    font-weight: normal;
+}

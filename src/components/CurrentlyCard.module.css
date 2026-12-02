@@ -1,9 +1,9 @@
 .card {
-    background-color: var(--yellow);
+    background-color: var(--cream);
     background-image: repeating-linear-gradient(
-        var(--yellow),
-        var(--yellow) 27px,
-        var(--lavender) 28px
+        var(--cream),
+        var(--cream) 27px,
+        var(--pink) 28px
     );
     color: var(--ink);
     padding: 1.5rem;
@@ -16,7 +16,6 @@
 }
 
 .heading {
-    font-family: "Quicksand", serif;
     margin-bottom: 0.75rem;
 }
 

@@ -1,15 +1,16 @@
 .main-nav {
     display: flex;
-    gap: 0.6rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
     justify-content: center;
     width: fit-content;
     margin: 1rem auto 0;
-    padding: 0.6rem 0.8rem;
-    border-radius: 1.5rem;
-    background-color: var(--lavender);
+    padding: 0.5rem;
+    border-radius: 999px;
+    background-color: var(--green);
     border: 3px solid var(--ink);
     box-shadow: 4px 4px 0 var(--ink);
-    top: 0;
+    top: 0.75rem;
     position: sticky;
     z-index: 10;
 }
@@ -17,24 +18,25 @@
 .nav-item {
     text-decoration: none;
     color: var(--ink);
-    font-weight: 600;
-    padding: 0.3rem 0.9rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.4rem 1.25rem;
     border-radius: 999px;
-    border: 2px solid transparent;
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    background-color: var(--cream);
+    transition: transform 0.12s ease, background-color 0.12s ease;
 }
 
-.nav-item:nth-child(1) { background-color: var(--green); }
-.nav-item:nth-child(2) { background-color: var(--pink); }
-.nav-item:nth-child(3) { background-color: var(--yellow); }
-.nav-item:nth-child(4) { background-color: var(--aqua); }
-
-.nav-item:hover {
-    border-color: var(--ink);
+.nav-item:hover,
+.nav-item:focus-visible {
+    background-color: var(--yellow);
     transform: translateY(-2px);
 }
 
+.nav-item:active {
+    background-color: var(--yellow);
+    transform: translateY(1px);
+}
+
 .nav-item:global(.active) {
-    border-color: var(--ink);
-    font-weight: 800;
+    background-color: var(--yellow);
 }

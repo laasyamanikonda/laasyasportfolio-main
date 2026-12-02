@@ -1,9 +1,5 @@
-
 import { createContext, useContext, useRef, useState } from 'react'
 
-// This context lets any MusicCard announce "hey, I'm playing now" so that:
-//  1. other MusicCards can pause themselves (only one song plays at a time)
-//  2. the floating NowPlayingWidget knows what to show
 const MusicContext = createContext(null)
 
 export function MusicProvider({ children }) {

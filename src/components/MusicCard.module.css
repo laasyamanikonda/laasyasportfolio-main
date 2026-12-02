@@ -15,10 +15,7 @@
     box-sizing: border-box;
 }
 
-/* cards cycle through the palette */
-.main-container:nth-child(4n + 2) { background-color: var(--aqua); }
-.main-container:nth-child(4n + 3) { background-color: var(--yellow); }
-.main-container:nth-child(4n + 4) { background-color: var(--green); }
+.main-container:nth-child(even) { background-color: var(--green); }
 
 .art-wrapper {
     position: relative;
@@ -44,7 +41,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(221, 201, 247, 0.75); /* --lavender */
+    background: rgba(255, 242, 168, 0.8);
     opacity: 0;
     transition: opacity 0.2s ease;
 }
@@ -55,7 +52,7 @@
 
 .playing .overlay {
     opacity: 1;
-    background: rgba(221, 201, 247, 0.6); /* --lavender */
+    background: rgba(255, 242, 168, 0.7);
 }
 
 .play-icon {
@@ -99,5 +96,5 @@
 
 .desc {
     text-align: center;
-    font-size: 0.6rem;
+    font-size: 0.9rem;
 }

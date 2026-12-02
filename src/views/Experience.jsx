@@ -1,14 +1,22 @@
 import { useState } from 'react'
 import styles from '/src/views/Experience.module.css'
 
-// Edit these lists with your own info - same pattern as your projects/music arrays
-const skills = ["JavaScript", "Python", "Java", "React", "HTML", "CSS"]
+const skillFilters = [
+    ['languages', 'languages'],
+    ['frameworks', 'frameworks & libraries'],
+    ['tools', 'tools'],
+    ['nontechnical', 'non-technical'],
+]
+
+const skills = {
+    languages: ["Python", "Java", "JavaScript", "TypeScript", "C++", "C", "SQL", "R", "HTML/CSS", "Swift"],
+    frameworks: ["React", "Node.js", "Flask", "pandas", "NumPy", "scikit-learn", "PyTorch", "Tailwind"],
+    tools: ["Git", "GitHub", "VS Code", "Jupyter", "Figma", "Excel", "Arduino", "WordPress", "Vite", "Canva"],
+    nontechnical: ["public speaking", "graphic design", "leadership", "fundraising", "creative writing", "project management"],
+}
 
 const languages = ["Telugu", "English", "Hindi", "Spanish"]
 
-const interests = ["violin (~11 years)", "Indian classical singing (~12 years)", "reading", "running"]
-
-// filter buttons: [value, label]. the first one is the default, "all" goes last.
 const experienceFilters = [
     ['cs', 'cs / ds'],
     ['other', 'other'],
@@ -23,7 +31,6 @@ const awardFilters = [
 ]
 
 //NOTE TO SELF: try to add a color-coding scheme. red, yellow green depending on how proficient i am!
-// category is 'cs' or 'other'
 const experience = [
     {
         role: "Data Science Intern",
@@ -149,7 +156,6 @@ const leadership = [
     },
 ]
 
-// category is 'national', 'regional' (state), or 'local' (district / city / county / school)
 const awards = [
     {
         title: "Coca-Cola Scholars Semifinalist",
@@ -307,7 +313,6 @@ function Pills({ items }) {
     )
 }
 
-// same idea as the channel tabs in the tv section
 function FilterTabs({ options, value, onChange }) {
     return (
         <div className={styles['tabs']} role="tablist">
@@ -328,6 +333,7 @@ function FilterTabs({ options, value, onChange }) {
 }
 
 export default function Experience() {
+    const [skillFilter, setSkillFilter] = useState(skillFilters[0][0])
     const [experienceFilter, setExperienceFilter] = useState('cs')
     const [awardFilter, setAwardFilter] = useState('national')
 
@@ -344,7 +350,12 @@ export default function Experience() {
 
             <div className={styles['section']}>
                 <h2>skills</h2>
-                <Pills items={skills} />
+                <FilterTabs
+                    options={skillFilters}
+                    value={skillFilter}
+                    onChange={setSkillFilter}
+                />
+                <Pills items={skills[skillFilter] || []} />
             </div>
 
             <div className={styles['section']}>
@@ -396,11 +407,6 @@ export default function Experience() {
                         </div>
                     ))}
                 </div>
-            </div>
-
-            <div className={styles['section']}>
-                <h2>outside of school</h2>
-                <Pills items={interests} />
             </div>
 
             <div className={styles['section']}>

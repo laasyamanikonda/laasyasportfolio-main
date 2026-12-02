@@ -5,7 +5,6 @@
     gap: 1.5rem;
 }
 
-/* channel filter */
 .tabs {
     display: flex;
     gap: 0.5rem;
@@ -15,25 +14,30 @@
 
 .tab {
     color: var(--ink);
+    background-color: var(--cream);
     border: 2px solid var(--ink);
     border-radius: 999px;
     padding: 0.35rem 1rem;
     font-family: inherit;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
+    transition: transform 0.12s ease;
 }
 
-.tab:nth-child(1) { background: var(--green); }
-.tab:nth-child(2) { background: var(--pink); }
-.tab:nth-child(3) { background: var(--yellow); }
+.tab:hover,
+.tab:focus-visible {
+    background-color: var(--yellow);
+    transform: translateY(-2px);
+}
 
-.tab:hover {
-    box-shadow: 3px 3px 0 var(--ink);
+.tab:active {
+    background-color: var(--yellow);
+    transform: translateY(1px);
 }
 
 .tab-active {
-    background: var(--ink) !important;
-    color: var(--yellow);
+    background-color: var(--yellow);
+    box-shadow: 3px 3px 0 var(--ink);
 }
 
 .grid {
@@ -44,7 +48,6 @@
     align-items: flex-start;
 }
 
-/* one television */
 .tv-wrap {
     display: flex;
     flex-direction: column;
@@ -73,7 +76,6 @@
 .antenna span:nth-child(1) { transform: rotate(-28deg); }
 .antenna span:nth-child(2) { transform: rotate(28deg); }
 
-/* body color is set per-TV in TVSection.jsx */
 .tv {
     display: flex;
     gap: 0.6rem;
@@ -88,7 +90,7 @@
 .screen {
     position: relative;
     flex: 1;
-    aspect-ratio: 2 / 3;
+    aspect-ratio: 3 / 4;
     padding: 0;
     border: 5px solid var(--ink);
     border-radius: 1.1rem / 1.4rem;
@@ -96,14 +98,19 @@
     overflow: hidden;
     cursor: pointer;
     font-family: inherit;
+    transition: box-shadow 0.12s ease;
+}
+
+.screen:hover,
+.screen:active {
+    box-shadow: 0 0 0 4px var(--yellow);
 }
 
 .screen:focus-visible {
-    outline: 3px solid var(--ink);
+    outline: 3px solid var(--yellow);
     outline-offset: 2px;
 }
 
-/* the whole poster, never cropped */
 .poster {
     position: relative;
     width: 100%;
@@ -112,7 +119,6 @@
     display: block;
 }
 
-/* blurred, enlarged copy of the poster that fills the leftover space */
 .poster-bg {
     position: absolute;
     inset: 0;
@@ -135,7 +141,7 @@
     padding: 0.75rem;
     box-sizing: border-box;
     text-align: center;
-    color: var(--yellow);
+    color: var(--cream);
     background: var(--ink);
     font-weight: 700;
 }
@@ -143,7 +149,7 @@
 .info-title {
     margin: 0;
     font-size: 1rem;
-    color: var(--yellow);
+    color: var(--cream);
 }
 
 .info-year {
@@ -157,27 +163,25 @@
     font-size: 0.78rem;
     font-weight: 400;
     line-height: 1.35;
-    color: var(--aqua);
+    color: var(--green);
 }
 
-/* crt scanlines + glass glare */
 .scanlines {
     position: absolute;
     inset: 0;
     pointer-events: none;
     background:
-        linear-gradient(135deg, rgba(255, 247, 201, 0.3) 0%, transparent 35%),
-        repeating-linear-gradient(0deg, rgba(221, 201, 247, 0.25) 0 1px, transparent 1px 3px);
+        linear-gradient(135deg, rgba(255, 248, 240, 0.3) 0%, transparent 35%),
+        repeating-linear-gradient(0deg, rgba(255, 200, 215, 0.2) 0 1px, transparent 1px 3px);
 }
 
-/* channel-change static */
 .static {
     position: absolute;
     inset: 0;
     pointer-events: none;
     background:
-        repeating-linear-gradient(0deg, var(--yellow) 0 1px, var(--ink) 1px 2px),
-        repeating-linear-gradient(90deg, var(--aqua) 0 2px, var(--lavender) 2px 5px);
+        repeating-linear-gradient(0deg, var(--cream) 0 1px, var(--ink) 1px 2px),
+        repeating-linear-gradient(90deg, var(--green) 0 2px, var(--pink) 2px 5px);
     opacity: 0.85;
     animation: fizz 0.12s steps(3) infinite;
 }
@@ -189,7 +193,6 @@
     100% { background-position: 3px -6px, -8px 2px; }
 }
 
-/* side panel: knobs + speaker */
 .panel {
     width: 34px;
     display: flex;
@@ -203,7 +206,7 @@
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: var(--yellow);
+    background: var(--cream);
     border: 2px solid var(--ink);
     box-sizing: border-box;
     position: relative;

@@ -5,7 +5,6 @@ export default function About() {
         <div className={styles['main-container']} id="about">
             <h1>about me</h1>
             <div className={styles['content']}>
-                {/* Swap this out for your real bio! */}
                 <p>
                     Hi, there- welcome to my personal website! I'm Laasya, a CS major @Stanford who loves building anything & everything,
                     tinkering with code, and . I love exploring the intersections of CS and math, design, physics, and equity. 

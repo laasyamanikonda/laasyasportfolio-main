@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import styles from '/src/components/TVSection.module.css'
 
-// TV body colors cycle through the palette (variables are defined in index.css)
-const TV_COLORS = ['var(--green)', 'var(--pink)', 'var(--yellow)', 'var(--aqua)', 'var(--lavender)']
+const TV_COLORS = ['var(--pink)', 'var(--green)', 'var(--cream)']
 const STATIC_MS = 350
 
 function TV({ item, index }) {
@@ -12,7 +11,6 @@ function TV({ item, index }) {
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  // click = "change the channel": a quick burst of static, then flip the screen
   const changeChannel = () => {
     if (tuning) return
     setTuning(true)
@@ -47,7 +45,6 @@ function TV({ item, index }) {
             </div>
           ) : item.img ? (
             <>
-              {/* blurred copy fills the screen behind the full, uncropped poster */}
               <img src={item.img} alt="" aria-hidden="true" className={styles['poster-bg']} />
               <img src={item.img} alt={item.title} className={styles['poster']} />
             </>

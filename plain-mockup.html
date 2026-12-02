@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plain Portfolio Mockup</title>
+<style>
+  :root { --bg: #ffffff; --text: #1a1a1a; --muted: #777; --line: #e6e6e6; --canvas: #f2f2f2; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--canvas); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; padding: 24px 16px 60px; }
+  .label { max-width: 760px; margin: 0 auto 10px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .window { max-width: 760px; margin: 0 auto 40px; background: var(--bg); border: 1px solid #ddd; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.06); }
+  .chrome { height: 30px; background: #f7f7f7; border-bottom: 1px solid #e5e5e5; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+  .chrome i { width: 10px; height: 10px; border-radius: 50%; background: #ddd; display: block; }
+  .chrome span { margin-left: 12px; font-size: 11px; color: #999; }
+  .page { max-width: 540px; margin: 0 auto; padding: 56px 24px 64px; font-size: 15px; line-height: 1.65; }
+  nav { display: flex; gap: 18px; font-size: 14px; margin-bottom: 56px; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a.on { color: var(--text); }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 28px; margin-bottom: 20px; }
+  h2 { font-size: 13px; font-weight: 500; color: var(--muted); text-transform: lowercase; margin: 40px 0 12px; }
+  p { margin-bottom: 14px; }
+  a { color: var(--text); text-decoration: underline; text-decoration-color: #bbb; text-underline-offset: 3px; }
+  .muted { color: var(--muted); }
+  .row { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .row:last-child { border-bottom: 1px solid var(--line); }
+  .row .when { color: var(--muted); white-space: nowrap; font-size: 14px; }
+  .filters { display: flex; gap: 14px; font-size: 14px; margin-bottom: 10px; }
+  .filters span { color: var(--muted); }
+  .filters span.on { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+  .links { display: flex; gap: 18px; margin-top: 28px; font-size: 14px; }
+  ul.plain { list-style: none; }
+  ul.plain li { padding: 3px 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+  @media (max-width: 520px) { .two { grid-template-columns: 1fr; } .row { flex-direction: column; gap: 0; } }
+</style>
+</head>
+<body>
+
+<p class="label">home</p>
+<div class="window">
+  <div class="chrome"><i></i><i></i><i></i><span>laasya.com</span></div>
+  <div class="page">
+    <nav><a class="on">home</a><a>experience</a><a>favorites</a></nav>
+    <h1>Laasya Manikonda</h1>
+    <p>I'm a computer science student at <a>Stanford</a> who loves building, learning, and exploring where technology meets ethics, math, and design.</p>
+    <p>Lately I've been thinking about AI safety and data-driven solutions to large-scale problems. Before this, I co-directed <a>GirlCon</a> and led the Illinois chapter of <a>Encode AI</a>.</p>
+    <p class="muted">Off the clock: a good mystery, strawberry matcha, long walks.</p>
+    <h2>currently</h2>
+    <ul class="plain">
+      <li><span class="muted">reading</span>&nbsp; Hunger Games #5: Sunrise on the Reaping</li>
+      <li><span class="muted">rewatching</span>&nbsp; Gilmore Girls</li>
+      <li><span class="muted">building</span>&nbsp; coming soon</li>
+    </ul>
+    <div class="links"><a>github</a><a>linkedin</a><a>email</a></div>
+  </div>
+</div>
+
+<p class="label">experience</p>
+<div class="window">
+  <div class="chrome"><i></i><i></i><i></i><span>laasya.com/experience</span></div>
+  <div class="page">
+    <nav><a>home</a><a class="on">experience</a><a>favorites</a></nav>
+    <h1>Experience</h1>
+    <h2>work</h2>
+    <div class="row"><span>Data Science Intern, <span class="muted">UIUC Grainger</span></span><span class="when">2025</span></div>
+    <div class="row"><span>Computer Science Intern, <span class="muted">XPerience Consulting</span></span><span class="when">2024 – now</span></div>
+    <div class="row"><span>Software Intern, <span class="muted">Aspire Global Tech</span></span><span class="when">2024</span></div>
+    <h2>leadership</h2>
+    <div class="row"><span>National Co-Director, <span class="muted">GirlCon</span></span><span class="when">2026</span></div>
+    <div class="row"><span>National AI Action Council, <span class="muted">Encode AI</span></span><span class="when">2021 – 2025</span></div>
+    <div class="row"><span>Founder &amp; President, <span class="muted">Voices in Purple</span></span><span class="when">2023 – 2025</span></div>
+    <h2>skills</h2>
+    <div class="filters"><span class="on">languages</span><span>frameworks</span><span>tools</span><span>non-technical</span></div>
+    <p>Python, Java, JavaScript, HTML, CSS</p>
+    <h2>selected awards</h2>
+    <ul class="plain">
+      <li>Coca-Cola Scholars Semifinalist <span class="muted">· 2025</span></li>
+      <li>NCWIT Northern Illinois Winner <span class="muted">· 2025</span></li>
+      <li>National People's Choice Award, Future Founders <span class="muted">· 2024</span></li>
+    </ul>
+  </div>
+</div>
+
+<p class="label">favorites</p>
+<div class="window">
+  <div class="chrome"><i></i><i></i><i></i><span>laasya.com/favorites</span></div>
+  <div class="page">
+    <nav><a>home</a><a>experience</a><a class="on">favorites</a></nav>
+    <h1>Favorites</h1>
+    <p class="muted">Things I recommend to everyone.</p>
+    <div class="two">
+      <div>
+        <h2>books</h2>
+        <ul class="plain">
+          <li>Anxious People <span class="muted">· Backman</span></li>
+          <li>Evelyn Hugo <span class="muted">· Reid</span></li>
+          <li>Educated <span class="muted">· Westover</span></li>
+          <li>Frankenstein <span class="muted">· Shelley</span></li>
+          <li>Wild Geese <span class="muted">· Oliver</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>tv &amp; movies</h2>
+        <ul class="plain">
+          <li>Fleabag</li>
+          <li>La La Land</li>
+          <li>Gilmore Girls</li>
+          <li>Everything Everywhere All at Once</li>
+        </ul>
+      </div>
+      <div>
+        <h2>music</h2>
+        <ul class="plain">
+          <li>Savior Complex <span class="muted">· Phoebe Bridgers</span></li>
+          <li>Pool House <span class="muted">· The Backseat Lovers</span></li>
+          <li>Let Down <span class="muted">· Radiohead</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>next up</h2>
+        <ul class="plain">
+          <li>Ninth House</li>
+          <li>Beloved</li>
+          <li>Giovanni's Room</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

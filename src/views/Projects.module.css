@@ -33,7 +33,7 @@ h1 {
     justify-content: center;
 }
 .flex-item {
-    flex: 1 1 calc(50% - 2rem); /* two per row */
+    flex: 1 1 calc(50% - 2rem);
     max-width: calc(50% - 2rem);
     box-sizing: border-box;
     display: flex;
@@ -45,6 +45,6 @@ h4 {
 }
 
 a:visited, a:active, a:focus a:hover {
-    color: inherit; /* or set to a color you prefer */
-    text-decoration: none; /* Optional, to remove underline if present */
+    color: inherit;
+    text-decoration: none;
 }

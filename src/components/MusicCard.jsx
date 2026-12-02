@@ -7,7 +7,6 @@ export default function MusicCard({ music }) {
   const [isThisPlaying, setIsThisPlaying] = useState(false)
   const { playSong, currentSong } = useMusic()
 
-  // if a different card takes over playback, make sure this one visually stops too
   useEffect(() => {
     if (currentSong?.uniqueId !== music.uniqueId && audioRef.current) {
       audioRef.current.pause()
@@ -56,7 +55,6 @@ export default function MusicCard({ music }) {
       <h3 className={styles['title']}>{music.title}</h3>
       <p className={styles['desc']}>{music.desc}</p>
 
-      {/* Hidden audio element - controlled via the art click above */}
       <audio
         ref={audioRef}
         onEnded={() => setIsThisPlaying(false)}

@@ -1,5 +1,5 @@
 .polaroid {
-    background-color: var(--yellow);
+    background-color: var(--cream);
     padding: 0.75rem 0.75rem 1.5rem;
     border: 3px solid var(--ink);
     box-shadow: 4px 4px 0 var(--ink);
@@ -9,9 +9,7 @@
     transition: transform 0.2s ease;
 }
 
-/* polaroid frames cycle through the palette */
-.polaroid:nth-child(3n + 2) { background-color: var(--pink); }
-.polaroid:nth-child(3n + 3) { background-color: var(--aqua); }
+.polaroid:nth-child(even) { background-color: var(--pink); }
 
 .polaroid:hover {
     transform: rotate(0deg) scale(1.06) !important;
@@ -25,9 +23,11 @@
     transform: translateX(-50%) rotate(-3deg);
     width: 50px;
     height: 18px;
-    background: var(--lavender);
+    background: var(--pink);
     border: 2px solid var(--ink);
 }
+
+.polaroid:nth-child(even) .tape { background: var(--cream); }
 
 .photo {
     width: 100%;
@@ -39,7 +39,6 @@
 }
 
 .caption {
-    font-family: "Quicksand", serif;
     text-align: center;
     color: var(--ink);
     font-size: 0.85rem;

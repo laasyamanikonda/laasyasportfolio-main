@@ -7,7 +7,6 @@ export default function ProjectCard(props) {
     <div className={styles['main-container']}>
       <h1>{title}</h1>
 
-      {/* Embedded website */}
       <div className={styles['iframe-wrapper']}>
         {website ? (
           <iframe

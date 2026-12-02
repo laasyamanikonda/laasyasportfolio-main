@@ -1,5 +1,5 @@
 .main-container {
-    background-color: var(--aqua);
+    background-color: var(--cream);
     color: var(--ink);
     padding: 3rem;
 }
@@ -7,7 +7,7 @@
 .main-container > h1 {
     display: block;
     width: fit-content;
-    background-color: var(--lavender);
+    background-color: var(--pink);
     border: 3px solid var(--ink);
     border-radius: 1.5rem;
     padding: 0.3rem 1.25rem;
@@ -17,17 +17,20 @@
 .section {
     max-width: 700px;
     margin: 2rem auto 0;
-    font-family: "Quicksand", serif;
 }
 
 .section > h2 {
     display: block;
     width: fit-content;
-    background-color: var(--pink);
+    background-color: var(--green);
     border: 3px solid var(--ink);
     border-radius: 1.5rem;
     padding: 0.2rem 1rem;
     box-shadow: 3px 3px 0 var(--ink);
+}
+
+.section:nth-of-type(even) > h2 {
+    background-color: var(--pink);
 }
 
 .skills-list {
@@ -37,7 +40,6 @@
     margin-top: 0.75rem;
 }
 
-/* skill pills cycle through the whole palette */
 .skill-pill {
     color: var(--ink);
     border: 2px solid var(--ink);
@@ -47,13 +49,9 @@
     font-weight: 600;
 }
 
-.skill-pill:nth-child(5n + 1) { background-color: var(--green); }
-.skill-pill:nth-child(5n + 2) { background-color: var(--pink); }
-.skill-pill:nth-child(5n + 3) { background-color: var(--yellow); }
-.skill-pill:nth-child(5n + 4) { background-color: var(--lavender); }
-.skill-pill:nth-child(5n + 5) { background-color: var(--aqua); }
+.skill-pill:nth-child(odd) { background-color: var(--pink); }
+.skill-pill:nth-child(even) { background-color: var(--green); }
 
-/* filter buttons (same look as the tv section tabs) */
 .tabs {
     display: flex;
     flex-wrap: wrap;
@@ -63,37 +61,44 @@
 
 .tab {
     color: var(--ink);
+    background-color: var(--cream);
     border: 2px solid var(--ink);
     border-radius: 999px;
     padding: 0.3rem 1rem;
     font-family: inherit;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
+    transition: transform 0.12s ease;
 }
 
-.tab:nth-child(1) { background: var(--green); }
-.tab:nth-child(2) { background: var(--yellow); }
-.tab:nth-child(3) { background: var(--pink); }
-.tab:nth-child(4) { background: var(--lavender); }
+.tab:hover,
+.tab:focus-visible {
+    background-color: var(--yellow);
+    transform: translateY(-2px);
+}
 
-.tab:hover {
-    box-shadow: 3px 3px 0 var(--ink);
+.tab:active {
+    background-color: var(--yellow);
+    transform: translateY(1px);
 }
 
 .tab-active {
-    background: var(--ink) !important;
-    color: var(--yellow);
+    background-color: var(--yellow);
+    box-shadow: 3px 3px 0 var(--ink);
 }
 
-/* experience cards are yellow by default */
 .entry {
     margin-top: 1.25rem;
     padding: 1rem 1.25rem;
-    background-color: var(--yellow);
+    background-color: var(--green);
     border: 3px solid var(--ink);
     border-radius: 1rem;
-    box-shadow: 6px 6px 0 var(--lavender);
+    box-shadow: 5px 5px 0 var(--ink);
     line-height: 1.5;
+}
+
+.entry:nth-of-type(odd) {
+    background-color: var(--pink);
 }
 
 .entry h3 {
@@ -105,7 +110,6 @@
     margin: 0.15rem 0 0.35rem;
 }
 
-/* leadership + awards: wider sections holding a grid of small rounded cards */
 .leadership {
     max-width: 900px;
     --card-min: 260px;
@@ -128,14 +132,16 @@
     margin-top: 0;
     padding: 0.8rem 1rem;
     border-radius: 1.25rem;
-    box-shadow: 4px 4px 0 var(--lavender);
+    box-shadow: 4px 4px 0 var(--ink);
 }
 
-.leadership .entry {
+.leadership .entry,
+.awards .entry {
     background-color: var(--pink);
 }
 
-.awards .entry {
+.leadership .entry:nth-child(even),
+.awards .entry:nth-child(even) {
     background-color: var(--green);
 }
 

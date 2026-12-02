@@ -1,4 +1,6 @@
 import styles from "./LandingPage.module.css";
+import ScrapbookSection from "../components/ScrapbookSection";
+import FavoritesStrip from "../components/FavoritesStrip";
 
 export default function LandingPage() {
     return (
@@ -12,7 +14,7 @@ export default function LandingPage() {
                         </h1>
 
                         <p className={styles["about-text"]}>
-                            Welcome to my personal website! I'm a Computer Science student <a href="https://www.stanford.edu/" target="_blank" rel="noopener noreferrer">@Stanford</a> who loves all things building, learning, and exploring the intersections of technology, 
+                            Welcome to my personal website! I'm a Computer Science student @ <a href="https://www.stanford.edu/" target="_blank" rel="noopener noreferrer" className={styles["stanford"]}>Stanford</a> who loves all things building, learning, and exploring the intersections of technology, 
                             ethics, math, & design. I'm especially passionate about AI safety and building data-driven, large-scale solutions to complex problems.
                         </p>
                         <p className={styles["about-text"]}>
@@ -32,8 +34,18 @@ export default function LandingPage() {
                         />
                     </div>
                 </div>
-            </div>
 
+                <a href="#scrapbook" className={styles["peek-arrow"]}>
+                    <span>take a peek at my life!</span>
+                    <span className={styles["arrow"]} aria-hidden="true">↓</span>
+                </a>
+
+                <div id="scrapbook" className={styles["scrapbook-anchor"]}>
+                    <ScrapbookSection>
+                        <FavoritesStrip compact />
+                    </ScrapbookSection>
+                </div>
+            </div>
         </div>
     );
 }

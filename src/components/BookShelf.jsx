@@ -1,16 +1,10 @@
 import { useState } from 'react'
 import styles from '/src/components/BookShelf.module.css'
+import { ShelfDecor, StringLights, SHELF_DECOR, TBRList } from '/src/components/ShelfDecor.jsx'
 
-// spine colors cycle if you don't give a book its own `color` (palette only)
-const FALLBACK_COLORS = ['#ffb7ce', '#c6e99f', '#ffee8c', '#b8e', '#b3ebf2']
-// text color that stays readable on each spine: yellow on lavender, lavender on the rest
-const textFor = (bg) => (bg === '#b8e' ? '#ffee8c' : '#b8e')
-// little things that sit at the end of each shelf
-const DECOR = ['🪴', '🕯️', '☕', '🌼']
+const FALLBACK_COLORS = ['var(--pink)', 'var(--green)', 'var(--cream)']
 const BOOKS_PER_SHELF = 4
 
-// small deterministic "random" so heights/widths look hand-placed but never
-// change between renders
 const spineSize = (i) => ({
   height: 150 + ((i * 37) % 55),
   width: 34 + ((i * 17) % 22),
@@ -24,26 +18,33 @@ function chunk(list, size) {
 
 export default function BookShelf({ books }) {
   const [selectedId, setSelectedId] = useState(null)
+  const [tbrOpen, setTbrOpen] = useState(false)
   const selected = books.find((b) => b.uniqueId === selectedId)
   const rows = chunk(books, BOOKS_PER_SHELF)
 
-  const toggle = (id) => setSelectedId((cur) => (cur === id ? null : id))
-
-  const selectedBg = selected
-    ? selected.color || FALLBACK_COLORS[books.indexOf(selected) % FALLBACK_COLORS.length]
-    : null
+  const toggle = (id) => {
+    setTbrOpen(false)
+    setSelectedId((cur) => (cur === id ? null : id))
+  }
+  const toggleTbr = () => {
+    setSelectedId(null)
+    setTbrOpen((v) => !v)
+  }
 
   return (
     <div className={styles['wrapper']}>
       <div className={styles['bookcase']}>
+        <StringLights />
         {rows.map((row, r) => (
           <div className={styles['shelf']} key={r}>
             <div className={styles['books']}>
+              <ShelfDecor items={SHELF_DECOR[r]?.left} onTbr={toggleTbr} tbrOpen={tbrOpen} />
+              <div className={styles['spines']}>
+              <span className={`${styles['bookend']} ${styles['bookend-left']}`} aria-hidden="true" />
               {row.map((book, c) => {
                 const i = r * BOOKS_PER_SHELF + c
                 const { height, width } = spineSize(i)
                 const isOpen = book.uniqueId === selectedId
-                const bg = book.color || FALLBACK_COLORS[i % FALLBACK_COLORS.length]
                 return (
                   <button
                     key={book.uniqueId}
@@ -52,8 +53,8 @@ export default function BookShelf({ books }) {
                     style={{
                       height,
                       width,
-                      backgroundColor: bg,
-                      color: book.textColor || textFor(bg),
+                      backgroundColor: book.color || FALLBACK_COLORS[i % FALLBACK_COLORS.length],
+                      color: book.textColor || 'var(--ink)',
                     }}
                     onClick={() => toggle(book.uniqueId)}
                     aria-pressed={isOpen}
@@ -65,23 +66,22 @@ export default function BookShelf({ books }) {
                   </button>
                 )
               })}
-              <span className={styles['decor']} aria-hidden="true">
-                {DECOR[r % DECOR.length]}
-              </span>
+              <span className={`${styles['bookend']} ${styles['bookend-right']}`} aria-hidden="true" />
+              </div>
+              <ShelfDecor items={SHELF_DECOR[r]?.right} onTbr={toggleTbr} tbrOpen={tbrOpen} />
             </div>
             <div className={styles['plank']} />
           </div>
         ))}
       </div>
 
-      {/* the book you pulled off the shelf */}
       {selected ? (
         <div className={styles['reader']} key={selected.uniqueId}>
           <div
             className={styles['cover']}
             style={{
-              backgroundColor: selectedBg,
-              color: selected.textColor || textFor(selectedBg),
+              backgroundColor:
+                selected.color || FALLBACK_COLORS[books.indexOf(selected) % FALLBACK_COLORS.length],
             }}
           >
             {selected.img ? (
@@ -106,6 +106,8 @@ export default function BookShelf({ books }) {
           </div>
         </div>
       ) : null}
+
+      {tbrOpen && <TBRList onClose={() => setTbrOpen(false)} />}
     </div>
   )
 }
