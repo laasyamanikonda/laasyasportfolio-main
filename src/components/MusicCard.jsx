@@ -18,9 +18,16 @@ export default function MusicCard({ music }) {
     if (!audio) return
 
     if (audio.paused) {
-      audio.play()
-      playSong(music, audio)
-      setIsThisPlaying(true)
+      audio
+        .play()
+        .then(() => {
+          playSong(music, audio)
+          setIsThisPlaying(true)
+        })
+        .catch((err) => {
+          console.error(`Couldn't play "${music.title}":`, err)
+          setIsThisPlaying(false)
+        })
     } else {
       audio.pause()
       setIsThisPlaying(false)

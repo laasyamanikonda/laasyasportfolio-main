@@ -3,6 +3,10 @@ import phoebe from '/src/assets/phoebe.png'
 import radiohead from '/src/assets/radiohead.png'
 import backseatLovers from '/src/assets/backseatlovers.jpeg'
 import sza from '/src/assets/sza.png'
+import saviorComplexSong from '/src/assets/saviorComplex.mp3'
+import poolHouseSong from '/src/assets/Pool House.mp3'
+import cryBabySong from '/src/assets/cry baby.mp3'
+import letDownSong from '/src/assets/let down.mp3'
 //movies & shows
 import fleabag from '/src/assets/fleabag.jpg'
 import gilmoreGirls from '/src/assets/gilmoreGirls.jpeg'
@@ -22,28 +26,28 @@ import carrieSoto from '/src/assets/carrieSoto.jpg'
 export const musiclist = [
   {
     title: 'savior complex, by phoebe bridgers',
-    src: '/saviorComplex.mp3',
+    src: saviorComplexSong,
     img: phoebe,
     desc: '',
     uniqueId: 2,
   },
   {
     title: 'pool house, by the backseat lovers',
-    src: 'Pool House.mp3',
+    src: poolHouseSong,
     img: backseatLovers,
     desc: '',
     uniqueId: 5,
   },
   {
     title: 'cry baby, by sza',
-    src: '/cry baby.mp3',
+    src: cryBabySong,
     img: sza,
     desc: '',
     uniqueId: 3,
   },
   {
     title: 'let down, by radiohead',
-    src: '/let down.mp3',
+    src: letDownSong,
     img: radiohead,
     desc: '',
     uniqueId: 4,
